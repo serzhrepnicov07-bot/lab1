@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using ObjectOrientedPractics.Model;
+﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -30,11 +24,43 @@ namespace ObjectOrientedPractics.View.Tabs
         private bool _isUpdating;
 
         /// <summary>
+        /// Возвращает и задаёт список товаров.
+        /// </summary>
+        public List<Item> Items
+        {
+            get { return _items; }
+            set
+            {
+                _items = value;
+                UpdateItemsListBox();
+            }
+        }
+
+        /// <summary>
         /// Создаёт экземпляр класса <see cref="ItemsTab"/>.
         /// </summary>
         public ItemsTab()
         {
             InitializeComponent();
+            foreach (Category category in Enum.GetValues(typeof(Category)))
+            {
+                CategoryComboBox.Items.Add(category);
+            }
+            CategoryComboBox.SelectedIndex = 0;
+        }
+
+        /// <summary>
+        /// Обновляет содержимое ListBox.
+        /// </summary>
+        private void UpdateItemsListBox()
+        {
+            ItemsListBox.Items.Clear();
+            if (_items == null) return;
+
+            foreach (var item in _items)
+            {
+                ItemsListBox.Items.Add(item.Name);
+            }
         }
 
         /// <summary>
@@ -42,11 +68,7 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private void UpdateItemInfo()
         {
-            if (_currentItem == null || ItemsListBox.SelectedIndex == -1)
-            {
-                return;
-            }
-
+            if (_currentItem == null || ItemsListBox.SelectedIndex == -1) return;
             ItemsListBox.Items[ItemsListBox.SelectedIndex] = _currentItem.Name;
         }
 
@@ -61,6 +83,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CostTextBox.Clear();
             NameTextBox.Clear();
             DescriptionTextBox.Clear();
+            CategoryComboBox.SelectedIndex = 0;
 
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
@@ -81,7 +104,7 @@ namespace ObjectOrientedPractics.View.Tabs
             CostTextBox.Text = item.Cost.ToString();
             NameTextBox.Text = item.Name;
             DescriptionTextBox.Text = item.Info;
-
+            CategoryComboBox.SelectedItem = item.Category;
 
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
@@ -90,6 +113,9 @@ namespace ObjectOrientedPractics.View.Tabs
             _isUpdating = false;
         }
 
+        /// <summary>
+        /// Обрабатывает изменение выбранного товара в списке.
+        /// </summary>
         private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ItemsListBox.SelectedIndex == -1)
@@ -103,23 +129,41 @@ namespace ObjectOrientedPractics.View.Tabs
             FillItemInfo(_currentItem);
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки Add. Создаёт новый товар из введённых данных.
+        /// </summary>
         private void AddButton_Click(object sender, EventArgs e)
         {
-            _currentItem = new Item("Название", "Описание", 0);
-            _items.Add(_currentItem);
-            ItemsListBox.Items.Add(_currentItem.Name);
-            ItemsListBox.SelectedIndex = ItemsListBox.Items.Count - 1;
-        }
+            double cost = 0;
+            double.TryParse(CostTextBox.Text, out cost);
 
-        private void RemoveButton_Click(object sender, EventArgs e)
-        {
-            if (_currentItem == null)
+            Category cat = Category.Dairy;
+            if (CategoryComboBox.SelectedItem != null)
             {
-                return;
+                cat = (Category)CategoryComboBox.SelectedItem;
             }
 
-            int index = ItemsListBox.SelectedIndex;
+            Item newItem = new Item(NameTextBox.Text, DescriptionTextBox.Text, cost, cat);
 
+            _items.Add(newItem);
+            ItemsListBox.Items.Add(newItem.Name);
+
+            // Очищаем поля
+            NameTextBox.Clear();
+            DescriptionTextBox.Clear();
+            CostTextBox.Clear();
+            ItemsListBox.SelectedIndex = -1;
+            _currentItem = null;
+        }
+
+        /// <summary>
+        /// Обрабатывает нажатие кнопки Remove. Удаляет выбранный товар.
+        /// </summary>
+        private void RemoveButton_Click(object sender, EventArgs e)
+        {
+            if (_currentItem == null) return;
+
+            int index = ItemsListBox.SelectedIndex;
             _items.RemoveAt(index);
             ItemsListBox.Items.RemoveAt(index);
 
@@ -135,12 +179,12 @@ namespace ObjectOrientedPractics.View.Tabs
             }
         }
 
+        /// <summary>
+        /// Обрабатывает изменение стоимости товара.
+        /// </summary>
         private void CostTextBox_TextChanged(object sender, EventArgs e)
         {
-            if (_isUpdating || _currentItem == null)
-            {
-                return;
-            }
+            if (_isUpdating || _currentItem == null) return;
 
             try
             {
@@ -154,12 +198,12 @@ namespace ObjectOrientedPractics.View.Tabs
             }
         }
 
+        /// <summary>
+        /// Обрабатывает изменение названия товара.
+        /// </summary>
         private void NameTextBox_TextChanged(object sender, EventArgs e)
         {
-            if (_isUpdating || _currentItem == null)
-            {
-                return;
-            }
+            if (_isUpdating || _currentItem == null) return;
 
             try
             {
@@ -172,17 +216,20 @@ namespace ObjectOrientedPractics.View.Tabs
             }
         }
 
+        /// <summary>
+        /// Обновляет название товара в списке после завершения редактирования.
+        /// </summary>
         private void NameTextBox_Leave(object sender, EventArgs e)
         {
             UpdateItemInfo();
         }
 
+        /// <summary>
+        /// Обрабатывает изменение описания товара.
+        /// </summary>
         private void DescriptionTextBox_TextChanged(object sender, EventArgs e)
         {
-            if (_isUpdating || _currentItem == null)
-            {
-                return;
-            }
+            if (_isUpdating || _currentItem == null) return;
 
             try
             {
@@ -194,6 +241,14 @@ namespace ObjectOrientedPractics.View.Tabs
                 DescriptionTextBox.BackColor = Color.LightCoral;
             }
         }
+
+        /// <summary>
+        /// Обрабатывает изменение выбранной категории в ComboBox.
+        /// </summary>
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_isUpdating || _currentItem == null) return;
+            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
+        }
     }
 }
-

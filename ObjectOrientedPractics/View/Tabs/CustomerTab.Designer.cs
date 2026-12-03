@@ -1,4 +1,6 @@
-﻿namespace ObjectOrientedPractics.View.Tabs
+﻿using ObjectOrientedPractics.View.Controls;
+
+namespace ObjectOrientedPractics.View.Tabs
 {
     partial class CustomerTab
     {
@@ -28,13 +30,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Model.Address address1 = new Model.Address();
             CustomeTabPanel = new Panel();
             panel4 = new Panel();
+            RemoveDiscountsButton = new Button();
+            AddDiscountsButton = new Button();
+            DiscountsListBox = new ListBox();
+            DiscountsLabel = new Label();
             SelectedCustomerPanel = new Panel();
-            AddressTextBox = new TextBox();
+            IsPriorityCheckBox = new CheckBox();
             FullNameTextBox = new TextBox();
             IdTextBox = new TextBox();
-            AddressLabel = new Label();
             FullNameLabel = new Label();
             IdLabel = new Label();
             SelectedCustomerLabel = new Label();
@@ -44,7 +50,9 @@
             RemoveButton = new Button();
             CustomersListBox = new ListBox();
             CustomeresLabel = new Label();
+            addressControl2 = new AddressControl();
             CustomeTabPanel.SuspendLayout();
+            panel4.SuspendLayout();
             SelectedCustomerPanel.SuspendLayout();
             CustomersPanel.SuspendLayout();
             ButtonTableLayoutPanel.SuspendLayout();
@@ -64,36 +72,81 @@
             // panel4
             // 
             panel4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel4.Location = new Point(329, 243);
+            panel4.Controls.Add(RemoveDiscountsButton);
+            panel4.Controls.Add(AddDiscountsButton);
+            panel4.Controls.Add(DiscountsListBox);
+            panel4.Controls.Add(DiscountsLabel);
+            panel4.Location = new Point(329, 275);
             panel4.Name = "panel4";
-            panel4.Size = new Size(468, 354);
+            panel4.Size = new Size(468, 322);
             panel4.TabIndex = 2;
+            // 
+            // RemoveDiscountsButton
+            // 
+            RemoveDiscountsButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            RemoveDiscountsButton.Location = new Point(348, 54);
+            RemoveDiscountsButton.Name = "RemoveDiscountsButton";
+            RemoveDiscountsButton.Size = new Size(90, 30);
+            RemoveDiscountsButton.TabIndex = 3;
+            RemoveDiscountsButton.Text = "Remove";
+            RemoveDiscountsButton.UseVisualStyleBackColor = true;
+            RemoveDiscountsButton.Click += RemoveDiscountButton_Click;
+            // 
+            // AddDiscountsButton
+            // 
+            AddDiscountsButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            AddDiscountsButton.Location = new Point(348, 18);
+            AddDiscountsButton.Name = "AddDiscountsButton";
+            AddDiscountsButton.Size = new Size(90, 30);
+            AddDiscountsButton.TabIndex = 2;
+            AddDiscountsButton.Text = "Add";
+            AddDiscountsButton.UseVisualStyleBackColor = true;
+            AddDiscountsButton.Click += AddDiscountButton_Click;
+            // 
+            // DiscountsListBox
+            // 
+            DiscountsListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            DiscountsListBox.FormattingEnabled = true;
+            DiscountsListBox.Location = new Point(3, 18);
+            DiscountsListBox.Name = "DiscountsListBox";
+            DiscountsListBox.Size = new Size(339, 94);
+            DiscountsListBox.TabIndex = 1;
+            // 
+            // DiscountsLabel
+            // 
+            DiscountsLabel.AutoSize = true;
+            DiscountsLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            DiscountsLabel.Location = new Point(3, 0);
+            DiscountsLabel.Name = "DiscountsLabel";
+            DiscountsLabel.Size = new Size(61, 15);
+            DiscountsLabel.TabIndex = 0;
+            DiscountsLabel.Text = "Discounts";
             // 
             // SelectedCustomerPanel
             // 
             SelectedCustomerPanel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            SelectedCustomerPanel.Controls.Add(AddressTextBox);
+            SelectedCustomerPanel.Controls.Add(addressControl2);
+            SelectedCustomerPanel.Controls.Add(IsPriorityCheckBox);
             SelectedCustomerPanel.Controls.Add(FullNameTextBox);
             SelectedCustomerPanel.Controls.Add(IdTextBox);
-            SelectedCustomerPanel.Controls.Add(AddressLabel);
             SelectedCustomerPanel.Controls.Add(FullNameLabel);
             SelectedCustomerPanel.Controls.Add(IdLabel);
             SelectedCustomerPanel.Controls.Add(SelectedCustomerLabel);
             SelectedCustomerPanel.Location = new Point(329, 3);
             SelectedCustomerPanel.Name = "SelectedCustomerPanel";
-            SelectedCustomerPanel.Size = new Size(468, 234);
+            SelectedCustomerPanel.Size = new Size(468, 266);
             SelectedCustomerPanel.TabIndex = 1;
             // 
-            // AddressTextBox
+            // IsPriorityCheckBox
             // 
-            AddressTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            AddressTextBox.Location = new Point(73, 85);
-            AddressTextBox.MaximumSize = new Size(800, 146);
-            AddressTextBox.Multiline = true;
-            AddressTextBox.Name = "AddressTextBox";
-            AddressTextBox.Size = new Size(392, 146);
-            AddressTextBox.TabIndex = 6;
-            AddressTextBox.TextChanged += AddressTextBox_TextChanged;
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(73, 85);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(75, 19);
+            IsPriorityCheckBox.TabIndex = 7;
+            IsPriorityCheckBox.Text = "Is Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            IsPriorityCheckBox.CheckedChanged += IsPriorityCheckBox_CheckedChanged;
             // 
             // FullNameTextBox
             // 
@@ -114,15 +167,6 @@
             IdTextBox.Name = "IdTextBox";
             IdTextBox.Size = new Size(200, 23);
             IdTextBox.TabIndex = 4;
-            // 
-            // AddressLabel
-            // 
-            AddressLabel.AutoSize = true;
-            AddressLabel.Location = new Point(3, 88);
-            AddressLabel.Name = "AddressLabel";
-            AddressLabel.Size = new Size(52, 15);
-            AddressLabel.TabIndex = 3;
-            AddressLabel.Text = "Address:";
             // 
             // FullNameLabel
             // 
@@ -222,6 +266,20 @@
             CustomeresLabel.TabIndex = 0;
             CustomeresLabel.Text = "Customers";
             // 
+            // addressControl2
+            // 
+            address1.Apartment = "";
+            address1.Building = "";
+            address1.City = "";
+            address1.Country = "";
+            address1.Index = 100000;
+            address1.Street = "";
+            addressControl2.Address = address1;
+            addressControl2.Location = new Point(3, 117);
+            addressControl2.Name = "addressControl2";
+            addressControl2.Size = new Size(462, 146);
+            addressControl2.TabIndex = 8;
+            // 
             // CustomerTab
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -230,6 +288,8 @@
             Name = "CustomerTab";
             Size = new Size(800, 600);
             CustomeTabPanel.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             SelectedCustomerPanel.ResumeLayout(false);
             SelectedCustomerPanel.PerformLayout();
             CustomersPanel.ResumeLayout(false);
@@ -249,12 +309,17 @@
         private Button AddButton;
         private Button RemoveButton;
         private ListBox CustomersListBox;
-        private TextBox AddressTextBox;
         private TextBox FullNameTextBox;
         private TextBox IdTextBox;
-        private Label AddressLabel;
         private Label FullNameLabel;
         private Label IdLabel;
         private Label SelectedCustomerLabel;
+        private AddressControl addressControl1;
+        private CheckBox IsPriorityCheckBox;
+        private Label DiscountsLabel;
+        private Button RemoveDiscountsButton;
+        private Button AddDiscountsButton;
+        private ListBox DiscountsListBox;
+        private AddressControl addressControl2;
     }
 }

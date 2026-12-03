@@ -1,9 +1,6 @@
-﻿using ObjectOrientedPractics.Services;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Services;
 namespace ObjectOrientedPractics.Model;
-
 
 /// <summary>
 /// Хранит данные о товаре.
@@ -93,21 +90,23 @@ public class Item
     }
 
     /// <summary>
+    /// Возвращает и задаёт категорию товара.
+    /// </summary>
+    public Category Category { get; set; }
+
+    /// <summary>
     /// Создаёт экземпляр класса <see cref="Item"/>.
     /// </summary>
     /// <param name="name">Название товара.</param>
     /// <param name="info">Описание товара.</param>
     /// <param name="cost">Стоимость товара.</param>
-    public Item()
-    {
-        _id = IdGenerator.GetNextId();
-    }
-
-    public Item(string name, string info, double cost)
+    /// <param name="categoty">Категория товара.</param>
+    public Item(string name, string info, double cost, Category category)
     {
         Name = name;
         Info = info;
         Cost = cost;
+        Category = category;
         _id = IdGenerator.GetNextId();
     }
 

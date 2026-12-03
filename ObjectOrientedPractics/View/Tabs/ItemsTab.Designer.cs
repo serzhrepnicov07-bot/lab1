@@ -6,7 +6,7 @@
         /// Обязательная переменная конструктора.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
-
+        
         /// <summary> 
         /// Освободить все используемые ресурсы.
         /// </summary>
@@ -36,6 +36,8 @@
             ItemsListBox = new ListBox();
             ItemsLabel = new Label();
             SelectedItemPanel = new Panel();
+            CategoryLabel = new Label();
+            CategoryComboBox = new ComboBox();
             DescriptionTextBox = new TextBox();
             DescriptionLabel = new Label();
             NameTextBox = new TextBox();
@@ -139,6 +141,8 @@
             // SelectedItemPanel
             // 
             SelectedItemPanel.BackColor = Color.White;
+            SelectedItemPanel.Controls.Add(CategoryLabel);
+            SelectedItemPanel.Controls.Add(CategoryComboBox);
             SelectedItemPanel.Controls.Add(DescriptionTextBox);
             SelectedItemPanel.Controls.Add(DescriptionLabel);
             SelectedItemPanel.Controls.Add(NameTextBox);
@@ -154,10 +158,28 @@
             SelectedItemPanel.Size = new Size(474, 594);
             SelectedItemPanel.TabIndex = 1;
             // 
+            // CategoryLabel
+            // 
+            CategoryLabel.AutoSize = true;
+            CategoryLabel.Location = new Point(3, 90);
+            CategoryLabel.Name = "CategoryLabel";
+            CategoryLabel.Size = new Size(58, 15);
+            CategoryLabel.TabIndex = 10;
+            CategoryLabel.Text = "Category:";
+            // 
+            // CategoryComboBox
+            // 
+            CategoryComboBox.FormattingEnabled = true;
+            CategoryComboBox.Location = new Point(66, 87);
+            CategoryComboBox.Name = "CategoryComboBox";
+            CategoryComboBox.Size = new Size(165, 23);
+            CategoryComboBox.TabIndex = 9;
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
+            // 
             // DescriptionTextBox
             // 
             DescriptionTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            DescriptionTextBox.Location = new Point(3, 259);
+            DescriptionTextBox.Location = new Point(3, 286);
             DescriptionTextBox.MaximumSize = new Size(800, 171);
             DescriptionTextBox.Multiline = true;
             DescriptionTextBox.Name = "DescriptionTextBox";
@@ -168,7 +190,7 @@
             // DescriptionLabel
             // 
             DescriptionLabel.AutoSize = true;
-            DescriptionLabel.Location = new Point(3, 241);
+            DescriptionLabel.Location = new Point(3, 268);
             DescriptionLabel.Name = "DescriptionLabel";
             DescriptionLabel.Size = new Size(70, 15);
             DescriptionLabel.TabIndex = 7;
@@ -177,7 +199,7 @@
             // NameTextBox
             // 
             NameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            NameTextBox.Location = new Point(3, 115);
+            NameTextBox.Location = new Point(3, 142);
             NameTextBox.MaximumSize = new Size(800, 112);
             NameTextBox.Multiline = true;
             NameTextBox.Name = "NameTextBox";
@@ -189,7 +211,7 @@
             // NameLabel
             // 
             NameLabel.AutoSize = true;
-            NameLabel.Location = new Point(3, 97);
+            NameLabel.Location = new Point(3, 124);
             NameLabel.Name = "NameLabel";
             NameLabel.Size = new Size(42, 15);
             NameLabel.TabIndex = 5;
@@ -216,7 +238,7 @@
             // CostTextBox
             // 
             CostTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            CostTextBox.Location = new Point(66, 61);
+            CostTextBox.Location = new Point(66, 58);
             CostTextBox.MaximumSize = new Size(600, 23);
             CostTextBox.Name = "CostTextBox";
             CostTextBox.Size = new Size(165, 23);
@@ -278,5 +300,7 @@
         private Label NameLabel;
         private Label DescriptionLabel;
         private TextBox DescriptionTextBox;
+        private Label CategoryLabel;
+        private ComboBox CategoryComboBox;
     }
 }

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ObjectOrientedPractics.Services;
+﻿namespace ObjectOrientedPractics.Services;
 
 /// <summary>
 /// Генерирует уникальные идентификаторы.
